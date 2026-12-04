@@ -1,0 +1,81 @@
+{
+  "name": "ide-typing-simulator",
+  "displayName": "IDE Typing Simulator",
+  "description": "Invisible ghost typer: press Ctrl+Alt+T and every key you press types the original code back in. No UI.",
+  "version": "0.3.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/virajverse/code-typing.git"
+  },
+  "homepage": "https://github.com/virajverse/code-typing#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "typingSimulator.toggle",
+        "title": "Typing Simulator: Start / Stop"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "typingSimulator.toggle",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus || typingSimulator.active"
+      },
+      {
+        "command": "typingSimulator.key",
+        "key": "tab",
+        "args": { "fallback": "tab" },
+        "when": "typingSimulator.active && editorTextFocus"
+      },
+      {
+        "command": "typingSimulator.key",
+        "key": "enter",
+        "when": "typingSimulator.active && editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "IDE Typing Simulator",
+      "properties": {
+        "typingSimulator.charsPerKey": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "How many characters of code are typed per key press."
+        },
+        "typingSimulator.batchIndentation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert a line's leading spaces/tabs together with the newline."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "build:prod": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "package": "npm run build:prod && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.2",
+    "typescript": "^5.4.5"
+  }
+}

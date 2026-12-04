@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.3.0
+- Faster key presses: code pieces are prepared once at start, so each key press is instant.
+- Keys pressed quickly are merged into a single editor update.
+- Extension loads in the background at startup, so the first Ctrl+Alt+T has no delay.
+- Default speed raised to 2 characters per key press.
+- Removed the Vitest dependency; tests run on Node's built-in test runner.
+
+## 0.2.0
+- Removed all UI (side panel, status bar, popups). Ctrl+Alt+T is the only control.
+
+## 0.1.0
+- First version.
