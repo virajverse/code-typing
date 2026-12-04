@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Renamed to **Code Typing - Ghost Typer** with a new icon.
+- Ready for the VS Code Marketplace and Open VSX (searchable keywords, publisher, gallery banner).
+- New README with install guide, usage, settings and FAQ.
+
 ## 0.3.0
 - Faster key presses: code pieces are prepared once at start, so each key press is instant.
 - Keys pressed quickly are merged into a single editor update.
