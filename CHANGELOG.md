@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- New faded preview: the line you're typing and the next 3 lines show faintly on the empty
+  right side of the editor, so you can follow along.
+- `Ctrl+Alt+H` hides or shows the preview during a session.
+- New settings for preview lines, fadedness and position.
+
 ## 0.4.0
 - Renamed to **Code Typing - Ghost Typer** with a new icon.
 - Ready for the VS Code Marketplace and Open VSX (searchable keywords, publisher, gallery banner).

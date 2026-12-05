@@ -29,6 +29,8 @@ every key you press puts the next piece of the real code on screen, with zero mi
 - **Invisible** — no side panel, no status bar, no notifications. Nothing to give it away.
 - **One shortcut** — `Ctrl+Alt+T` to start, `Ctrl+Alt+T` to stop.
 - **Your pace** — code appears only when you press keys. Type fast or slow, it follows you.
+- **Faded preview** — the next 4 lines are shown faintly on the empty right side of the editor,
+  so you always know what's coming. Hide/show anytime with `Ctrl+Alt+H`.
 - **Clean output** — indentation is inserted automatically, so you never "type" spaces.
   Auto-closing brackets and suggestions don't interfere.
 - **Works on any language** — JavaScript, Python, Java, C++, HTML… any file VS Code can open.
@@ -50,7 +52,7 @@ every key you press puts the next piece of the real code on screen, with zero mi
 
 Or from a terminal:
 ```bash
-code --install-extension code-typing-0.4.0.vsix
+code --install-extension code-typing-0.5.0.vsix
 ```
 
 ## How to use
@@ -64,6 +66,9 @@ code --install-extension code-typing-0.4.0.vsix
 
 **Stop early:** press `Ctrl+Alt+T` again. Press `Ctrl+Z` to restore the rest of the code.
 
+**Preview:** while typing, the line you're on and the next few lines appear faded on the right
+side of the editor. Press `Ctrl+Alt+H` (`Cmd+Alt+H` on Mac) to hide or show it.
+
 ## Settings
 
 Open **Settings** (`Ctrl+,`) and search `Code Typing`:
@@ -72,6 +77,10 @@ Open **Settings** (`Ctrl+,`) and search `Code Typing`:
 | :--- | :---: | :--- |
 | `typingSimulator.charsPerKey` | `2` | How many characters appear per key press. Higher = faster. |
 | `typingSimulator.batchIndentation` | `true` | Insert a line's indentation together with the new line. |
+| `typingSimulator.preview.enabled` | `true` | Show upcoming code faded on the right side |
+| `typingSimulator.preview.lines` | `4` | How many upcoming lines to show (1–10) |
+| `typingSimulator.preview.opacity` | `0.3` | How faded the preview is (0.05–1) |
+| `typingSimulator.preview.column` | `0` | Column where the preview starts (0 = auto, just right of your code) |
 
 **Change the shortcut:** `Ctrl+K Ctrl+S` → search `Code Typing: Start / Stop` → set your own key.
 
@@ -105,6 +114,7 @@ npm run package    # creates the .vsix
 ```
 src/extension.ts   Shortcut, key capture and editor inserts
 src/chunker.ts     Splits code into the pieces typed per key press
+src/preview.ts     Builds the faded right-side preview lines
 test/              Unit tests (Node built-in test runner)
 images/icon.png    Extension icon
 ```

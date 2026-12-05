@@ -2,7 +2,7 @@
   "name": "code-typing",
   "displayName": "Code Typing - Ghost Typer",
   "description": "Press Ctrl+Alt+T and your code disappears. Press any keys and it types itself back in, perfectly. No UI, zero setup.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "virajverse",
   "author": {
     "name": "Viraj Srivastav",
@@ -52,6 +52,10 @@
       {
         "command": "typingSimulator.toggle",
         "title": "Code Typing: Start / Stop"
+      },
+      {
+        "command": "typingSimulator.togglePreview",
+        "title": "Code Typing: Show / Hide Preview"
       }
     ],
     "keybindings": [
@@ -66,6 +70,12 @@
         "key": "tab",
         "args": { "fallback": "tab" },
         "when": "typingSimulator.active && editorTextFocus"
+      },
+      {
+        "command": "typingSimulator.togglePreview",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "typingSimulator.active"
       },
       {
         "command": "typingSimulator.key",
@@ -87,6 +97,32 @@
           "type": "boolean",
           "default": true,
           "description": "Insert a line's leading spaces/tabs together with the newline."
+        },
+        "typingSimulator.preview.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the upcoming code faded on the right side of the editor. Toggle anytime with Ctrl+Alt+H."
+        },
+        "typingSimulator.preview.lines": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "How many upcoming lines to show in the preview."
+        },
+        "typingSimulator.preview.opacity": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0.05,
+          "maximum": 1,
+          "description": "How faded the preview is (0.05 = barely visible, 1 = normal text)."
+        },
+        "typingSimulator.preview.column": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 300,
+          "description": "Column where the preview starts. 0 = automatically just right of your code."
         }
       }
     }
