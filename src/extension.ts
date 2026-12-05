@@ -76,7 +76,7 @@ async function start(): Promise<void> {
   const cfg = vscode.workspace.getConfiguration('typingSimulator');
   const chunks = buildChunks(
     text,
-    cfg.get<number>('charsPerKey', 2),
+    cfg.get<number>('charsPerKey', 1),
     cfg.get<boolean>('batchIndentation', true)
   );
   const lines = text.replace(/\r\n?/g, '\n').split('\n');

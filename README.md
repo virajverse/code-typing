@@ -52,7 +52,7 @@ every key you press puts the next piece of the real code on screen, with zero mi
 
 Or from a terminal:
 ```bash
-code --install-extension code-typing-0.5.0.vsix
+code --install-extension code-typing-0.5.1.vsix
 ```
 
 ## How to use
@@ -75,7 +75,7 @@ Open **Settings** (`Ctrl+,`) and search `Code Typing`:
 
 | Setting | Default | What it does |
 | :--- | :---: | :--- |
-| `typingSimulator.charsPerKey` | `2` | How many characters appear per key press. Higher = faster. |
+| `typingSimulator.charsPerKey` | `1` | How many characters appear per key press. Higher = faster. |
 | `typingSimulator.batchIndentation` | `true` | Insert a line's indentation together with the new line. |
 | `typingSimulator.preview.enabled` | `true` | Show upcoming code faded on the right side |
 | `typingSimulator.preview.lines` | `4` | How many upcoming lines to show (1–10) |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- Each key press now types exactly one character by default (was two).
+
 ## 0.5.0
 - New faded preview: the line you're typing and the next 3 lines show faintly on the empty
   right side of the editor, so you can follow along.
