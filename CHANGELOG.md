@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0
+- Backspace now steps the code back: the removed character is typed again on the next key press instead of being skipped.
+
 ## 0.5.1
 - Each key press now types exactly one character by default (was two).
 

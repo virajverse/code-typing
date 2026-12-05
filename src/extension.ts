@@ -28,7 +28,9 @@ interface Session {
 }
 
 let session: Session | null = null;
-let pending = '';
+/** Queued editor changes, applied in order. Consecutive inserts are merged into one edit. */
+type Op = { kind: 'insert' | 'delete'; text: string };
+let ops: Op[] = [];
 let flushing = false;
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -40,6 +42,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('typingSimulator.key', (args?: { fallback?: string }) => {
       if (isSessionFocused()) advance();
       else if (args?.fallback) void vscode.commands.executeCommand(args.fallback);
+    }),
+    vscode.commands.registerCommand('typingSimulator.backspace', () => {
+      if (isSessionFocused()) rewind();
+      else void vscode.commands.executeCommand('deleteLeft');
     }),
     vscode.commands.registerCommand('typingSimulator.togglePreview', () => {
       if (!session) return;
@@ -121,7 +127,7 @@ async function start(): Promise<void> {
     previewColumn: column > 0 ? column : autoColumn(lines, tabSize, 80, PREVIEW_GAP),
     previewOn: cfg.get<boolean>('preview.enabled', true)
   };
-  pending = '';
+  ops = [];
   void vscode.commands.executeCommand('setContext', 'typingSimulator.active', true);
   renderPreview();
 }
@@ -131,7 +137,7 @@ function stop(): void {
   session.typeHook.dispose();
   session.deco.dispose();
   session = null;
-  pending = '';
+  ops = [];
   void vscode.commands.executeCommand('setContext', 'typingSimulator.active', false);
 }
 
@@ -149,25 +155,79 @@ function advance(): void {
   const s = session;
   if (!s || s.index >= s.chunks.length) return;
   const chunk = s.chunks[s.index++];
-  for (let i = 0; i < chunk.length; i++) if (chunk.charCodeAt(i) === 10) s.line++;
-  pending += chunk;
+  s.line += countNewlines(chunk);
+  const last = ops[ops.length - 1];
+  if (last?.kind === 'insert') last.text += chunk;
+  else ops.push({ kind: 'insert', text: chunk });
+  if (!flushing) void flush();
+}
+
+/**
+ * Backspace: removes the last typed piece and steps the code back, so the next
+ * key press types the same piece again instead of skipping ahead.
+ */
+function rewind(): void {
+  const s = session;
+  if (!s || s.index === 0) return; // Never delete code that existed before the session.
+  const chunk = s.chunks[--s.index];
+  s.line -= countNewlines(chunk);
+
+  const last = ops[ops.length - 1];
+  if (last?.kind === 'insert' && last.text.endsWith(chunk)) {
+    // Not written to the editor yet: just drop it from the queue.
+    last.text = last.text.slice(0, -chunk.length);
+    if (!last.text) ops.pop();
+    renderPreview();
+    return;
+  }
+  if (last?.kind === 'delete') last.text = chunk + last.text;
+  else ops.push({ kind: 'delete', text: chunk });
   if (!flushing) void flush();
 }
 
 async function flush(): Promise<void> {
   flushing = true;
   try {
-    while (pending && session) {
+    while (ops.length && session) {
       const editor = vscode.window.activeTextEditor ?? session.editor;
       if (editor.document !== session.editor.document) break;
-      const text = pending;
-      pending = '';
-      await insertAtCursor(editor, text);
+      const op = ops.shift()!;
+      if (op.kind === 'insert') await insertAtCursor(editor, op.text);
+      else await deleteBeforeCursor(editor, op.text);
     }
   } finally {
     flushing = false;
   }
-  if (session && !pending && session.index >= session.chunks.length) stop();
+  if (session && !ops.length && session.index >= session.chunks.length) stop();
+}
+
+function countNewlines(text: string): number {
+  let n = 0;
+  for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) n++;
+  return n;
+}
+
+/** Deletes `text` (which was typed by us) from right before the cursor. */
+async function deleteBeforeCursor(editor: vscode.TextEditor, text: string): Promise<void> {
+  const doc = editor.document;
+  const end = editor.selection.active;
+  const lines = countNewlines(text);
+  let start: vscode.Position;
+  if (lines === 0) {
+    start = end.translate(0, -Math.min(text.length, end.character));
+  } else {
+    const startLine = Math.max(0, end.line - lines);
+    const head = text.indexOf('\n'); // part of the text on the first line
+    start = new vscode.Position(
+      startLine,
+      Math.max(0, doc.lineAt(startLine).text.length - head)
+    );
+  }
+  await editor.edit((b) => b.delete(new vscode.Range(start, end)), {
+    undoStopBefore: false,
+    undoStopAfter: false
+  });
+  editor.selection = new vscode.Selection(start, start);
 }
 
 async function insertAtCursor(editor: vscode.TextEditor, text: string): Promise<void> {

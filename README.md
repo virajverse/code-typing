@@ -52,7 +52,7 @@ every key you press puts the next piece of the real code on screen, with zero mi
 
 Or from a terminal:
 ```bash
-code --install-extension code-typing-0.5.1.vsix
+code --install-extension code-typing-0.6.0.vsix
 ```
 
 ## How to use
@@ -63,6 +63,8 @@ code --install-extension code-typing-0.5.1.vsix
 | 2 | Press `Ctrl+Alt+T` (`Cmd+Alt+T` on Mac) | The code disappears |
 | 3 | Press any keys (letters, Enter, Tab…) | The real code is typed back in, piece by piece |
 | 4 | Keep going until the end | When all code is back, normal typing returns automatically |
+
+**Made a mistake on camera?** Press `Backspace` - the last character is removed and the code steps back, so your next key types it again.
 
 **Stop early:** press `Ctrl+Alt+T` again. Press `Ctrl+Z` to restore the rest of the code.
 

@@ -2,7 +2,7 @@
   "name": "code-typing",
   "displayName": "Code Typing - Ghost Typer",
   "description": "Press Ctrl+Alt+T and your code disappears. Press any keys and it types itself back in, perfectly. No UI, zero setup.",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "publisher": "virajverse",
   "author": {
     "name": "Viraj Srivastav",
@@ -76,6 +76,11 @@
         "key": "ctrl+alt+h",
         "mac": "cmd+alt+h",
         "when": "typingSimulator.active"
+      },
+      {
+        "command": "typingSimulator.backspace",
+        "key": "backspace",
+        "when": "typingSimulator.active && editorTextFocus"
       },
       {
         "command": "typingSimulator.key",
